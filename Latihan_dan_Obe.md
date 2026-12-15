@@ -511,4 +511,4 @@ Telah dilakukan *code review* pada file `index.html` milik proyek **Portal UMKM 
 - [x] Database export fallback lokal tersedia di `database/aissya_laundry_export.sql`.
 - [x] Peer review teman sejawat selesai terdokumentasi pada Modul 15 D.2 & E.1.
 - [x] Tag Git `v1.0.0-rc1` tersedia dan telah di-push ke repositori `https://github.com/Andi639/Projek-Akhir-Aissya-Laundry`.
-- [ ] Screenshot aplikasi terbaru dilampirkan di `README.md` / laporan & simulasi demo ±5 menit.
+- [x] Screenshot aplikasi terbaru dilampirkan di `README.md` / laporan & simulasi demo ±5 menit.
