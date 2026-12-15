@@ -1,14 +1,1 @@
-# Environment secrets (Wajib diabaikan oleh Git sesuai Modul 09 & 10)
-.env
-
-# Dependencies Composer
-/vendor/
-composer.phar
-
-# Sistem & IDE
-.DS_Store
-Thumbs.db
-*.log
-.vscode/
-.idea/
-
+-e ".env\n*.log\n.DS_Store\nThumbs.db" 
