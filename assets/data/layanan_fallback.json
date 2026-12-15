@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "nama_layanan": "Cuci Komplit (Cuci + Setrika Uap)",
+    "kategori": "Kiloan",
+    "harga": 8000,
+    "satuan": "kg",
+    "estimasi_hari": 2,
+    "deskripsi": "Pakaian dicuci bersih higienis, diberi pewangi tahan lama, disetrika uap rapi, dan dikemas plastik kedap udara."
+  },
+  {
+    "id": 2,
+    "nama_layanan": "Cuci Kering Lipat",
+    "kategori": "Kiloan",
+    "harga": 6000,
+    "satuan": "kg",
+    "estimasi_hari": 2,
+    "deskripsi": "Pakaian dicuci bersih higienis, dikeringkan mesin hingga 100%, dan dilipat rapi."
+  },
+  {
+    "id": 3,
+    "nama_layanan": "Setrika Uap Kiloan",
+    "kategori": "Kiloan",
+    "harga": 5000,
+    "satuan": "kg",
+    "estimasi_hari": 1,
+    "deskripsi": "Layanan khusus setrika uap halus untuk pakaian yang sudah dicuci sendiri di rumah."
+  },
+  {
+    "id": 4,
+    "nama_layanan": "Cuci Bed Cover & Selimut",
+    "kategori": "Satuan",
+    "harga": 25000,
+    "satuan": "pcs",
+    "estimasi_hari": 3,
+    "deskripsi": "Pembersihan mendalam untuk bed cover besar dan selimut tebal bebas tungau dan debu."
+  },
+  {
+    "id": 5,
+    "nama_layanan": "Cuci Sepatu Premium",
+    "kategori": "Satuan",
+    "harga": 35000,
+    "satuan": "pasang",
+    "estimasi_hari": 2,
+    "deskripsi": "Deep cleaning khusus material sneakers, kanvas, suede dengan sabun premium anti-rusak."
+  },
+  {
+    "id": 6,
+    "nama_layanan": "Express Kilat 6 Jam Selesai",
+    "kategori": "Express",
+    "harga": 15000,
+    "satuan": "kg",
+    "estimasi_hari": 1,
+    "deskripsi": "Layanan prioritas selesai hari ini, siap antar kembali ke lokasi pelanggan dalam hitungan jam."
+  }
+]
+

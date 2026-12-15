@@ -1,0 +1,6 @@
+# Lindungi file sensitif agar tidak dapat diakses lewat browser
+<FilesMatch "^\.env|composer\.(json|lock)$|\.(md|sql|log)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

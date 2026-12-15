@@ -1,0 +1,27 @@
+{
+    "name": "andi/aissya-laundry",
+    "description": "Sistem Informasi Pemesanan & Penjemputan Laundry Online - Proyek Individu Pemrograman Web OBE",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Andi Muhammad Arsa",
+            "email": "AndiMuhammadArsa@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}
+

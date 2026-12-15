@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe Tampilan — Aissya Laundry</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --paper: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #9ca3af;
+      --line-soft: #d1d5db;
+      --fill: #e5e7eb;
+      --fill-dark: #374151;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111827;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #374151;
+    }
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+    .toolbar-sub {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tab-btn, .action-btn {
+      border: 1px solid #4b5563;
+      background: #1f2937;
+      color: #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #111827;
+      border-color: #ffffff;
+    }
+    .action-btn {
+      background: #374151;
+    }
+    .action-btn:hover, .tab-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Container */
+    .canvas {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .wf-card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      page-break-inside: avoid;
+    }
+    .wf-card.hidden {
+      display: none;
+    }
+
+    /* Browser Chrome Mock */
+    .wf-chrome {
+      background: var(--fill);
+      border-bottom: 2px solid var(--ink);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wf-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .wf-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+    }
+    .wf-url {
+      flex: 1;
+      max-width: 420px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: monospace;
+    }
+    .wf-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Wireframe Inner Components */
+    .wf-body {
+      padding: 0;
+    }
+
+    .wf-topbar {
+      border-bottom: 1px dashed var(--line);
+      padding: 6px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      font-size: 11px;
+      color: var(--muted);
+      background: #fafafa;
+    }
+
+    .wf-navbar {
+      border-bottom: 2px solid var(--ink);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .wf-logo {
+      border: 2px solid var(--ink);
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .wf-navlinks {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .wf-navlinks span {
+      padding: 2px 4px;
+    }
+    .wf-navlinks span.active {
+      border-bottom: 2px solid var(--ink);
+    }
+    .wf-nav-cta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wf-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--fill);
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      display: inline-block;
+      text-align: center;
+    }
+    .wf-btn-dark {
+      background: var(--fill-dark);
+      color: #fff;
+    }
+
+    .wf-section {
+      padding: 22px 20px;
+      border-bottom: 1px dashed var(--line-soft);
+    }
+    .wf-section:last-child {
+      border-bottom: none;
+    }
+
+    .wf-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .wf-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .wf-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .wf-box {
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+      background: #fafafa;
+    }
+
+    .wf-img-placeholder {
+      border: 1.5px dashed var(--ink);
+      background: var(--fill);
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .wf-line {
+      height: 10px;
+      background: var(--fill);
+      border-radius: 3px;
+      margin: 7px 0;
+    }
+    .wf-line.sm { width: 45%; }
+    .wf-line.md { width: 70%; }
+    .wf-line.lg { width: 92%; }
+
+    .wf-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .wf-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .wf-input {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      width: 100%;
+    }
+
+    .wf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .wf-table th, .wf-table td {
+      border: 1.5px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .wf-table th {
+      background: var(--fill);
+      font-weight: 700;
+    }
+
+    .wf-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .wf-step {
+      border: 1.5px solid var(--line);
+      padding: 6px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 4px;
+      background: #fff;
+    }
+    .wf-step.done {
+      background: var(--fill-dark);
+      color: #fff;
+      border-color: var(--fill-dark);
+    }
+
+    .wf-footer {
+      background: var(--fill);
+      border-top: 2px solid var(--ink);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 16px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 768px) {
+      .wf-grid-2, .wf-grid-3, .wf-grid-4, .wf-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .toolbar { display: none; }
+      body { background: #fff; }
+      .canvas { margin: 0; padding: 0; max-width: 100%; }
+      .wf-card { display: block !important; box-shadow: none; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar">
+    <div>
+      <div class="toolbar-title">WIREFRAME WEB — AISSYA LAUNDRY</div>
+      <div class="toolbar-sub">Referensi kerangka tampilan (Low-Fidelity) untuk Progres Project 2</div>
+    </div>
+    <div class="toolbar-actions">
+      <button class="tab-btn active" onclick="filterPage('all', this)">Semua Halaman (6)</button>
+      <button class="tab-btn" onclick="filterPage('beranda', this)">1. Beranda</button>
+      <button class="tab-btn" onclick="filterPage('layanan', this)">2. Layanan</button>
+      <button class="tab-btn" onclick="filterPage('cek', this)">3. Cek Pesanan</button>
+      <button class="tab-btn" onclick="filterPage('tentang', this)">4. Tentang &amp; Kontak</button>
+      <button class="tab-btn" onclick="filterPage('auth', this)">5. Login &amp; Register</button>
+      <button class="tab-btn" onclick="filterPage('admin', this)">6. Dashboard Admin</button>
+      <button class="action-btn" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+  </header>
+
+  <main class="canvas">
+
+    <!-- 1. BERANDA -->
+    <section class="wf-card" data-page="beranda">
+      <div class="wf-chrome">
+        <div class="wf-dots"><span></span><span></span><span></span></div>
+        <div class="wf-url">localhost/web-laundry/beranda_utama.php</div>
+        <div class="wf-label">Wireframe 01 — Beranda</div>
+      </div>
+      <div class="wf-body">
+        <div class="wf-topbar">
+          <span>[Jam: 08:00 - 21:00]</span>
+          <span>[Email: info@aissyalaundry.com]</span>
+          <span>[Telp: 0813-4252-3103]</span>
+        </div>
+        <div class="wf-navbar">
+          <div class="wf-logo">AISSYA LAUNDRY</div>
+          <div class="wf-navlinks">
+            <span class="active">Beranda</span>
+            <span>Tentang Kami</span>
+            <span>Layanan</span>
+            <span>Cek Pesanan</span>
+            <span>Kontak</span>
+          </div>
+          <div class="wf-nav-cta">
+            <span class="wf-btn wf-btn-dark">Pesan Sekarang</span>
+            <span class="wf-btn">Theme</span>
+            <span class="wf-btn">Masuk / Akun</span>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <div class="wf-grid-2" style="align-items: center;">
+            <div>
+              <div class="wf-btn" style="margin-bottom: 10px;">Badge: Fast &amp; Clean Service</div>
+              <h2 class="wf-title" style="font-size: 20px;">[Headline Hero: Solusi Laundry Bersih, Rapi &amp; Tepat Waktu]</h2>
+              <div class="wf-line lg"></div>
+              <div class="wf-line md"></div>
+              <div style="display: flex; gap: 10px; margin-top: 14px;">
+                <span class="wf-btn wf-btn-dark">CTA: Pesan Laundry</span>
+                <span class="wf-btn">Lihat Layanan</span>
+              </div>
+            </div>
+            <div class="wf-img-placeholder">[Ilustrasi / Foto Hero Laundry]</div>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <h3 class="wf-title">Keunggulan Layanan</h3>
+          <div class="wf-grid-3">
+            <div class="wf-box">
+              <strong>[Ikon] Antar Jemput</strong>
+              <div class="wf-line lg"></div>
+              <div class="wf-line sm"></div>
+            </div>
+            <div class="wf-box">
+              <strong>[Ikon] Proses Cepat</strong>
+              <div class="wf-line lg"></div>
+              <div class="wf-line sm"></div>
+            </div>
+            <div class="wf-box">
+              <strong>[Ikon] Harga Transparan</strong>
+              <div class="wf-line lg"></div>
+              <div class="wf-line sm"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wf-footer">
+          <div>
+            <strong>AISSYA LAUNDRY</strong>
+            <div class="wf-line md"></div>
+            <div class="wf-line sm"></div>
+          </div>
+          <div>
+            <strong>Menu</strong>
+            <div class="wf-line sm"></div>
+            <div class="wf-line sm"></div>
+          </div>
+          <div>
+            <strong>Kontak</strong>
+            <div class="wf-line md"></div>
+            <div class="wf-line sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LAYANAN & PEMESANAN -->
+    <section class="wf-card" data-page="layanan">
+      <div class="wf-chrome">
+        <div class="wf-dots"><span></span><span></span><span></span></div>
+        <div class="wf-url">localhost/web-laundry/layanan.php</div>
+        <div class="wf-label">Wireframe 02 — Layanan &amp; Pemesanan</div>
+      </div>
+      <div class="wf-body">
+        <div class="wf-navbar">
+          <div class="wf-logo">AISSYA LAUNDRY</div>
+          <div class="wf-navlinks">
+            <span>Beranda</span>
+            <span>Tentang Kami</span>
+            <span class="active">Layanan</span>
+            <span>Cek Pesanan</span>
+            <span>Kontak</span>
+          </div>
+          <div class="wf-nav-cta">
+            <span class="wf-btn wf-btn-dark">Pesan Sekarang</span>
+          </div>
+        </div>
+
+        <div class="wf-section" style="text-align: center; background: #fafafa;">
+          <h2 class="wf-title">Daftar Layanan &amp; Pemesanan</h2>
+          <p class="wf-subtitle">Pilih paket kiloan, satuan, atau express lalu jadwalkan penjemputan</p>
+        </div>
+
+        <div class="wf-section">
+          <div class="wf-box" style="margin-bottom: 16px;">
+            <div class="wf-grid-3" style="align-items: center;">
+              <div class="wf-input">[Input Search: Cari nama paket...]</div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <span class="wf-btn wf-btn-dark">Semua</span>
+                <span class="wf-btn">Kiloan</span>
+                <span class="wf-btn">Satuan</span>
+                <span class="wf-btn">Express</span>
+              </div>
+              <div class="wf-input">[Dropdown Limit: 5 / 10 / Semua]</div>
+            </div>
+          </div>
+
+          <div class="wf-grid-3">
+            <div class="wf-box">
+              <div class="wf-btn" style="margin-bottom: 8px;">Kategori: Kiloan</div>
+              <div class="wf-title">Cuci Komplit Reguler</div>
+              <div class="wf-line lg"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                <strong>Rp X.XXX / kg</strong>
+                <span class="wf-btn wf-btn-dark">Pilih Paket</span>
+              </div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-btn" style="margin-bottom: 8px;">Kategori: Express</div>
+              <div class="wf-title">Cuci Kilat 6 Jam</div>
+              <div class="wf-line lg"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                <strong>Rp XX.XXX / kg</strong>
+                <span class="wf-btn wf-btn-dark">Pilih Paket</span>
+              </div>
+            </div>
+            <div class="wf-box">
+              <div class="wf-btn" style="margin-bottom: 8px;">Kategori: Satuan</div>
+              <div class="wf-title">Cuci Bedcover / Jas</div>
+              <div class="wf-line lg"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                <strong>Rp XX.XXX / pcs</strong>
+                <span class="wf-btn wf-btn-dark">Pilih Paket</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <h3 class="wf-title">Form Pemesanan Laundry</h3>
+          <div class="wf-grid-2">
+            <div>
+              <div class="wf-subtitle">Nama Lengkap</div>
+              <div class="wf-input">[Input Nama]</div>
+            </div>
+            <div>
+              <div class="wf-subtitle">Nomor WhatsApp / HP</div>
+              <div class="wf-input">[Input No. HP]</div>
+            </div>
+            <div>
+              <div class="wf-subtitle">Pilih Paket &amp; Estimasi Berat</div>
+              <div class="wf-input">[Dropdown Paket + Input Kg]</div>
+            </div>
+            <div>
+              <div class="wf-subtitle">Alamat Penjemputan</div>
+              <div class="wf-input">[Textarea Alamat]</div>
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <span class="wf-btn wf-btn-dark">Kirim Pesanan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CEK PESANAN -->
+    <section class="wf-card" data-page="cek">
+      <div class="wf-chrome">
+        <div class="wf-dots"><span></span><span></span><span></span></div>
+        <div class="wf-url">localhost/web-laundry/cek_pesanan.php</div>
+        <div class="wf-label">Wireframe 03 — Cek Pesanan</div>
+      </div>
+      <div class="wf-body">
+        <div class="wf-navbar">
+          <div class="wf-logo">AISSYA LAUNDRY</div>
+          <div class="wf-navlinks">
+            <span>Beranda</span>
+            <span>Tentang Kami</span>
+            <span>Layanan</span>
+            <span class="active">Cek Pesanan</span>
+            <span>Kontak</span>
+          </div>
+          <div class="wf-nav-cta">
+            <span class="wf-btn">Akun: Andi</span>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <h2 class="wf-title">Lacak Status Pesanan Laundry</h2>
+          <div style="display: flex; gap: 10px; max-width: 560px;">
+            <div class="wf-input">[Masukkan Kode Resi / Nomor HP...]</div>
+            <span class="wf-btn wf-btn-dark">Cari</span>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <h3 class="wf-title">Pesanan Aktif</h3>
+          <div class="wf-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <strong>Order #1024 — Cuci Komplit (4 kg)</strong>
+              <span class="wf-btn">Belum Dibayar</span>
+            </div>
+            <div class="wf-stepper">
+              <div class="wf-step done">1. Menunggu</div>
+              <div class="wf-step done">2. Diproses</div>
+              <div class="wf-step">3. Siap Diantar</div>
+              <div class="wf-step">4. Selesai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <h3 class="wf-title">Riwayat Pesanan Selesai</h3>
+          <table class="wf-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Layanan</th>
+                <th>Total</th>
+                <th>Pembayaran</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1019</td>
+                <td>Cuci Express 3 kg</td>
+                <td>Rp 30.000</td>
+                <td>Sudah Dibayar</td>
+                <td>Selesai</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TENTANG & KONTAK -->
+    <section class="wf-card" data-page="tentang">
+      <div class="wf-chrome">
+        <div class="wf-dots"><span></span><span></span><span></span></div>
+        <div class="wf-url">localhost/web-laundry/tentang_saya.php &amp; kontak.php</div>
+        <div class="wf-label">Wireframe 04 — Tentang Kami &amp; Kontak</div>
+      </div>
+      <div class="wf-body">
+        <div class="wf-navbar">
+          <div class="wf-logo">AISSYA LAUNDRY</div>
+          <div class="wf-navlinks">
+            <span>Beranda</span>
+            <span class="active">Tentang Kami</span>
+            <span>Layanan</span>
+            <span>Cek Pesanan</span>
+            <span class="active">Kontak</span>
+          </div>
+          <div class="wf-nav-cta"><span class="wf-btn wf-btn-dark">Pesan Sekarang</span></div>
+        </div>
+
+        <div class="wf-section">
+          <div class="wf-grid-2">
+            <div>
+              <h3 class="wf-title">Profil Aissya Laundry</h3>
+              <div class="wf-line lg"></div>
+              <div class="wf-line lg"></div>
+              <div class="wf-line md"></div>
+              <div class="wf-box" style="margin-top: 12px;">
+                <strong>Info Usaha</strong>
+                <div class="wf-line md"></div>
+                <div class="wf-line sm"></div>
+              </div>
+            </div>
+            <div class="wf-img-placeholder">[Foto Lokasi / Peta Maps]</div>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <h3 class="wf-title">Hubungi Kami (Form Kontak)</h3>
+          <div class="wf-grid-2">
+            <div class="wf-box">
+              <div class="wf-subtitle">Nama</div>
+              <div class="wf-input" style="margin-bottom: 10px;">[Input Nama]</div>
+              <div class="wf-subtitle">Email / WhatsApp</div>
+              <div class="wf-input" style="margin-bottom: 10px;">[Input Kontak]</div>
+              <div class="wf-subtitle">Pesan</div>
+              <div class="wf-input" style="height: 64px; margin-bottom: 10px;">[Textarea Pesan]</div>
+              <span class="wf-btn wf-btn-dark">Kirim Pesan</span>
+            </div>
+            <div class="wf-box">
+              <strong>Kontak Langsung</strong>
+              <div class="wf-line md"></div>
+              <div class="wf-line lg"></div>
+              <div class="wf-line sm"></div>
+              <div style="margin-top: 14px;">
+                <span class="wf-btn">Chat WhatsApp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOGIN & REGISTER -->
+    <section class="wf-card" data-page="auth">
+      <div class="wf-chrome">
+        <div class="wf-dots"><span></span><span></span><span></span></div>
+        <div class="wf-url">localhost/web-laundry/login.php | register.php | login_admin.php</div>
+        <div class="wf-label">Wireframe 05 — Autentikasi (Login &amp; Register)</div>
+      </div>
+      <div class="wf-body">
+        <div class="wf-section">
+          <div class="wf-grid-2">
+            <div class="wf-box">
+              <h3 class="wf-title">Halaman Login (Pelanggan / Admin)</h3>
+              <div class="wf-subtitle">Username / Email</div>
+              <div class="wf-input" style="margin-bottom: 10px;">[Input Username]</div>
+              <div class="wf-subtitle">Password</div>
+              <div class="wf-input" style="margin-bottom: 14px;">[Input Password]</div>
+              <span class="wf-btn wf-btn-dark" style="width: 100%;">Masuk</span>
+              <div class="wf-line sm" style="margin: 12px auto 0;"></div>
+            </div>
+
+            <div class="wf-box">
+              <h3 class="wf-title">Halaman Register Pelanggan</h3>
+              <div class="wf-subtitle">Nama Lengkap</div>
+              <div class="wf-input" style="margin-bottom: 8px;">[Input Nama]</div>
+              <div class="wf-subtitle">Username &amp; No. HP</div>
+              <div class="wf-input" style="margin-bottom: 8px;">[Input Username / HP]</div>
+              <div class="wf-subtitle">Password</div>
+              <div class="wf-input" style="margin-bottom: 12px;">[Input Password]</div>
+              <span class="wf-btn wf-btn-dark" style="width: 100%;">Daftar Akun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DASHBOARD ADMIN -->
+    <section class="wf-card" data-page="admin">
+      <div class="wf-chrome">
+        <div class="wf-dots"><span></span><span></span><span></span></div>
+        <div class="wf-url">localhost/web-laundry/admin/dashboard.php</div>
+        <div class="wf-label">Wireframe 06 — Dashboard Admin</div>
+      </div>
+      <div class="wf-body">
+        <div class="wf-navbar">
+          <div class="wf-logo">ADMIN PANEL — AISSYA LAUNDRY</div>
+          <div class="wf-navlinks">
+            <span class="active">Kelola Pesanan</span>
+            <span>Kelola Layanan</span>
+          </div>
+          <div class="wf-nav-cta">
+            <span class="wf-btn">Lihat Web</span>
+            <span class="wf-btn wf-btn-dark">Logout</span>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <div class="wf-grid-4">
+            <div class="wf-box">
+              <div class="wf-subtitle">Total Pesanan</div>
+              <strong>[Angka]</strong>
+            </div>
+            <div class="wf-box">
+              <div class="wf-subtitle">Sedang Diproses</div>
+              <strong>[Angka]</strong>
+            </div>
+            <div class="wf-box">
+              <div class="wf-subtitle">Selesai</div>
+              <strong>[Angka]</strong>
+            </div>
+            <div class="wf-box">
+              <div class="wf-subtitle">Total Layanan</div>
+              <strong>[Angka]</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="wf-section">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 class="wf-title" style="margin: 0;">Daftar Pesanan Masuk</h3>
+            <span class="wf-btn wf-btn-dark">+ Tambah Layanan (Tab Layanan)</span>
+          </div>
+          <table class="wf-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelanggan</th>
+                <th>Paket</th>
+                <th>Status Cucian</th>
+                <th>Pembayaran</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1024</td>
+                <td>Andi</td>
+                <td>Cuci Komplit (4 kg)</td>
+                <td>[Select: Diproses]</td>
+                <td>[Select: Belum Dibayar]</td>
+                <td>[Simpan] [Hapus]</td>
+              </tr>
+              <tr>
+                <td>#1023</td>
+                <td>Budi</td>
+                <td>Express (2 kg)</td>
+                <td>[Select: Selesai]</td>
+                <td>[Select: Sudah Dibayar]</td>
+                <td>[Simpan] [Hapus]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function filterPage(page, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.wf-card').forEach(card => {
+        if (page === 'all' || card.dataset.page === page) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

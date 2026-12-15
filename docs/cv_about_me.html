@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Andi Muhammad Arsa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --indigo: #18223a;
+      --torii: #e84b3c;
+      --torii-soft: #ff6b5b;
+      --sakura: #ffd6dc;
+      --washi: #fffdf9;
+      --ink: #172036;
+      --muted: #4b5563;
+      --bg: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 24px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 794px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #374151;
+    }
+    .btn-print {
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-print:hover { background: var(--torii); }
+
+    .cv {
+      max-width: 794px;
+      min-height: 1122px;
+      margin: 0 auto;
+      background: var(--washi);
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(17, 24, 43, 0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      position: relative;
+      background: var(--indigo);
+      padding: 44px 48px 54px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      min-height: 315px;
+      overflow: visible;
+    }
+
+    .hero-bg-decor {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image:
+        radial-gradient(circle at 100% 150%, #fff 24%, transparent 25%),
+        radial-gradient(circle at 0 150%, #fff 24%, transparent 25%),
+        radial-gradient(circle at 50% 100%, #fff 24%, transparent 25%);
+      background-size: 64px 32px;
+    }
+    .sun-circle {
+      position: absolute;
+      right: 92px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 75, 60, 0.28) 0%, rgba(232, 75, 60, 0) 70%);
+    }
+    .jp-watermark {
+      position: absolute;
+      left: 44px;
+      bottom: 14px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.045);
+      letter-spacing: 0.22em;
+      user-select: none;
+    }
+
+    .photo-cradle {
+      position: absolute;
+      right: 36px;
+      top: 34px;
+      width: 292px;
+      height: 416px;
+      background: var(--indigo);
+      border-radius: 150px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px;
+      z-index: 3;
+      box-shadow: 0 14px 28px rgba(17, 24, 43, 0.22);
+    }
+    .photo-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 135px;
+      overflow: hidden;
+      border: 3px solid var(--torii);
+      background: #fff;
+    }
+    .photo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .petal {
+      position: absolute;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 390px;
+    }
+    .jp-eyebrow {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 11px;
+      color: var(--sakura);
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .jp-eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background: var(--torii);
+      display: inline-block;
+    }
+    .name {
+      margin: 0 0 16px;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+    .name .first { color: var(--torii); display: block; }
+    .name .last { color: #ffffff; display: block; }
+    .role-pill {
+      display: inline-block;
+      background: var(--torii);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(232, 75, 60, 0.35);
+    }
+
+    .contact-zone {
+      padding: 40px 48px 28px;
+      display: flex;
+      justify-content: space-between;
+      min-height: 196px;
+      position: relative;
+    }
+    .contact-list {
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .c-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .c-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--torii);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .c-icon svg { width: 13px; height: 13px; }
+
+    .body-grid {
+      padding: 18px 48px 0;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 38px;
+      flex: 1;
+      align-items: start;
+    }
+
+    .pill-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--torii);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 18px;
+      letter-spacing: 0.01em;
+    }
+    .pill-head .jp-sub {
+      margin-left: auto;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.85;
+      letter-spacing: 0.08em;
+    }
+    .pill-head svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .about-box {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 24px;
+      padding: 14px 16px;
+      background: #fff5f3;
+      border-left: 3px solid var(--torii);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--torii) 0%, #f5b7b1 100%);
+    }
+    .tl-item { position: relative; margin-bottom: 18px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -20px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--torii);
+      border: 2.5px solid var(--washi);
+      box-shadow: 0 0 0 1.5px var(--torii);
+    }
+    .tl-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+    .tl-sub { font-size: 12px; font-weight: 700; color: var(--torii); margin: 0 0 6px; }
+    .tl-list { margin: 0; padding-left: 16px; font-size: 12.2px; color: var(--muted); line-height: 1.58; }
+    .tl-list li { margin-bottom: 3px; }
+
+    .edu-list { margin: 0 0 28px; padding: 0; list-style: none; }
+    .edu-item { position: relative; padding-left: 18px; margin-bottom: 16px; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--torii);
+    }
+    .edu-school { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 0 0 2px; }
+    .edu-detail { font-size: 12.2px; color: var(--muted); margin: 0; line-height: 1.5; }
+    .edu-year { font-size: 11.5px; font-weight: 700; color: var(--torii); }
+
+    .skills-wrap { position: relative; margin-top: 8px; }
+    .skills-wrap .pill-head { position: relative; z-index: 2; margin-bottom: -18px; width: 92%; }
+    .skills-card {
+      background: var(--indigo);
+      color: #f8fafc;
+      border-radius: 26px 26px 0 0;
+      padding: 36px 26px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .skills-card::after {
+      content: "技";
+      position: absolute;
+      right: 16px;
+      bottom: 8px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 86px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .skills-ul { margin: 0; padding: 0; list-style: none; position: relative; z-index: 1; }
+    .skills-ul li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 10px;
+      font-size: 12.8px;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+    .skills-ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--torii-soft);
+    }
+
+    .hanko {
+      margin-top: 22px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: 2.5px solid var(--torii);
+      border-radius: 8px;
+      color: var(--torii);
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.05;
+      transform: rotate(-4deg);
+      opacity: 0.9;
+    }
+
+    .lang-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.8px;
+      padding: 7px 12px;
+      background: #fff;
+      border: 1px solid #f1e6e2;
+      border-radius: 10px;
+    }
+    .lang-row strong { color: var(--ink); }
+    .lang-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--torii);
+      background: #fff1ef;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .bottom-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px 24px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 720px) {
+      .hero { padding: 32px 24px; flex-direction: column; }
+      .photo-cradle { position: relative; right: auto; top: auto; margin: 16px auto 0; width: 220px; height: 280px; }
+      .contact-zone { padding: 20px 24px; min-height: auto; }
+      .body-grid { grid-template-columns: 1fr; padding: 12px 24px 0; }
+      .skills-card { border-radius: 22px; margin-bottom: 24px; }
+      .bottom-strip { padding: 0 24px 20px; }
+      .name { font-size: 36px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .cv {
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        min-height: 297mm;
+        max-width: none;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>CV / About Me</strong> — Tema Jepang / Anime Editorial</span>
+    <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+
+  <article class="cv">
+    <header class="hero">
+      <div class="hero-bg-decor">
+        <div class="hero-pattern"></div>
+        <div class="sun-circle"></div>
+        <div class="jp-watermark">履歴書</div>
+      </div>
+
+      <svg class="petal" style="top: 22px; left: 370px; width: 18px; transform: rotate(24deg);" viewBox="0 0 24 24" fill="#ffb3c1">
+        <path d="M12 2C14.5 6 19 8.5 19 13.5C19 17.5 15.8 20.5 12 22C8.2 20.5 5 17.5 5 13.5C5 8.5 9.5 6 12 2Z" opacity="0.85"/>
+      </svg>
+      <svg class="petal" style="top: 190px; left: 420px; width: 14px; transform: rotate(-38deg);" viewBox="0 0 24 24" fill="#ffd6dc">
+        <path d="M12 2C14.5 6 19 8.5 19 13.5C19 17.5 15.8 20.5 12 22C8.2 20.5 5 17.5 5 13.5C5 8.5 9.5 6 12 2Z" opacity="0.8"/>
+      </svg>
+      <svg class="petal" style="top: 32px; right: 20px; width: 16px; transform: rotate(52deg);" viewBox="0 0 24 24" fill="#e84b3c">
+        <path d="M12 2C14.5 6 19 8.5 19 13.5C19 17.5 15.8 20.5 12 22C8.2 20.5 5 17.5 5 13.5C5 8.5 9.5 6 12 2Z" opacity="0.7"/>
+      </svg>
+
+      <div class="hero-text">
+        <div class="jp-eyebrow">CURRICULUM VITAE · 自己紹介</div>
+        <h1 class="name">
+          <span class="first">Andi</span>
+          <span class="last">Muhammad Arsa</span>
+        </h1>
+        <div class="role-pill">Teknik Komputer · UBT</div>
+      </div>
+
+      <div class="photo-cradle">
+        <div class="photo-ring">
+          <img src="../assets/images/arsa.jpg" alt="Foto Profil Andi Muhammad Arsa" />
+        </div>
+      </div>
+    </header>
+
+    <section class="contact-zone">
+      <div class="contact-list">
+        <div class="c-item">
+          <span class="c-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.58 3.6 1 1 0 01-.24 1z"/></svg>
+          </span>
+          <span>+62 822-8711-5221</span>
+        </div>
+        <div class="c-item">
+          <span class="c-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          <span>AndiMuhammadArsa@gmail.com</span>
+        </div>
+        <div class="c-item">
+          <span class="c-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 9h-3a15 15 0 00-1.2-5 8 8 0 014.2 5zM12 4a13 13 0 011.9 7h-3.8A13 13 0 0112 4zM9.3 6a15 15 0 00-1.2 5h-3a8 8 0 014.2-5zM5.1 13h3a15 15 0 001.2 5 8 8 0 01-4.2-5zm6.9 7a13 13 0 01-1.9-7h3.8A13 13 0 0112 20zm2.7-2a15 15 0 001.2-5h3a8 8 0 01-4.2 5z"/></svg>
+          </span>
+          <span>aissya-laundry.infinityfree.io</span>
+        </div>
+        <div class="c-item">
+          <span class="c-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          </span>
+          <span>Kalimantan Utara, Indonesia · NPM 2440304037</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="body-grid">
+      <div>
+        <h2 class="pill-head">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/></svg>
+          <span>Tentang Saya</span>
+          <span class="jp-sub">紹介</span>
+        </h2>
+        <p class="about-box">
+          Mahasiswa Teknik Komputer Universitas Borneo Tarakan yang tertarik pada pengembangan web dan desain antarmuka (UI/UX). Berfokus membangun website yang modern, rapi, dan mudah digunakan.
+        </p>
+
+        <h2 class="pill-head">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4h4a2 2 0 012 2v1h4a2 2 0 012 2v3H2V9a2 2 0 012-2h4V6a2 2 0 012-2zm0 3h4V6h-4v1zm-8 7h20v5a2 2 0 01-2 2H4a2 2 0 01-2-2v-5z"/></svg>
+          <span>Pengalaman Proyek</span>
+          <span class="jp-sub">経歴</span>
+        </h2>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <h3 class="tl-title">Aissya Laundry (2026)</h3>
+            <p class="tl-sub">Proyek Individu · Pemrograman Web &amp; IMK</p>
+            <ul class="tl-list">
+              <li>Merancang wireframe, mockup, dan prototipe 8 halaman di Figma.</li>
+              <li>Membangun katalog layanan, pencarian real-time, filter, dan form pemesanan online.</li>
+              <li>Integrasi pembayaran QRIS/Tunai, konfirmasi WhatsApp, dan pelacakan status cucian.</li>
+              <li>Membuat dashboard admin untuk kelola antrean pesanan &amp; layanan.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 class="pill-head">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+          <span>Bahasa</span>
+          <span class="jp-sub">言語</span>
+        </h2>
+
+        <div class="lang-grid">
+          <div class="lang-row"><strong>Bahasa Indonesia</strong><span class="lang-badge">Aktif</span></div>
+          <div class="lang-row"><strong>Bahasa Jepang (日本語)</strong><span class="lang-badge">Menengah</span></div>
+          <div class="lang-row"><strong>Bahasa Inggris</strong><span class="lang-badge">Dasar / Menengah</span></div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; height: 100%;">
+        <h2 class="pill-head">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16l7 3.82L19 16v-3.82L12 16l-7-3.82z"/></svg>
+          <span>Pendidikan</span>
+          <span class="jp-sub">学歴</span>
+        </h2>
+
+        <ul class="edu-list">
+          <li class="edu-item">
+            <h3 class="edu-school">Universitas Borneo Tarakan</h3>
+            <p class="edu-detail">S1 Teknik Komputer · Fakultas Teknik</p>
+            <span class="edu-year">2024 — Sekarang</span>
+          </li>
+          <li class="edu-item">
+            <h3 class="edu-school">SMA Negeri 2 Nunukan</h3>
+            <p class="edu-detail">Nunukan, Kalimantan Utara</p>
+            <span class="edu-year">2024</span>
+          </li>
+        </ul>
+
+        <div class="skills-wrap" style="margin-top: auto;">
+          <h2 class="pill-head">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2z"/></svg>
+            <span>Keahlian</span>
+            <span class="jp-sub">技術</span>
+          </h2>
+          <div class="skills-card">
+            <ul class="skills-ul">
+              <li>UI/UX Design &amp; Prototyping (Figma)</li>
+              <li>HTML5 Semantik &amp; CSS3</li>
+              <li>Bootstrap 5 &amp; Responsive Web</li>
+              <li>JavaScript ES6+ &amp; DOM</li>
+              <li>PHP 8.4 Backend</li>
+              <li>MySQL &amp; PDO Prepared Statements</li>
+              <li>REST API Integration</li>
+              <li>Laragon, VS Code &amp; Git</li>
+            </ul>
+            <div class="hanko">
+              <span>安</span>
+              <span>迪</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <span>Andi Muhammad Arsa · NPM 2440304037</span>
+      <span style="font-family: 'Noto Sans JP', sans-serif;">ありがとうございます</span>
+    </div>
+  </article>
+
+</body>
+</html>
