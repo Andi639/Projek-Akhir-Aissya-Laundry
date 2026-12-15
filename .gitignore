@@ -1,1 +1,11 @@
 -e ".env\n*.log\n.DS_Store\nThumbs.db" 
+
+# AI Assistant & Skill Configs
+.agents/
+.claude/
+.gemini/
+anti-slop/
+temp-antislop/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
